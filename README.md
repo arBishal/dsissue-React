@@ -1,6 +1,6 @@
 # dsissue-react
 
-A minimal React + TypeScript + Vite starter, preconfigured with Tailwind CSS v4, the React Compiler, ESLint, and Prettier.
+A minimal React + TypeScript + Vite starter, preconfigured with Tailwind CSS v4, shadcn/ui, the React Compiler, ESLint, and Prettier.
 
 ## Stack
 
@@ -8,6 +8,7 @@ A minimal React + TypeScript + Vite starter, preconfigured with Tailwind CSS v4,
 - **TypeScript**
 - **Vite** for dev server and build
 - **Tailwind CSS v4** via the official `@tailwindcss/vite` plugin
+- **shadcn/ui** initialized with the `@/` path alias; components live in `src/components/ui`
 - **ESLint** (flat config) with `typescript-eslint`, `react-hooks`, and `react-refresh`
 - **Prettier** with format-on-save (semicolons + single quotes)
 
@@ -29,9 +30,11 @@ npm run dev
 
 ```
 src/
-  App.tsx       # root component
-  main.tsx      # entry, mounts <App /> into #root
-  index.css     # Tailwind entry (@import "tailwindcss")
+  App.tsx              # root component
+  main.tsx             # entry, mounts <App /> into #root
+  index.css            # Tailwind entry + shadcn theme tokens
+  components/ui/       # shadcn components (e.g. button.tsx)
+  lib/utils.ts         # cn() helper used by shadcn components
 public/
   favicon.svg
 ```
@@ -39,6 +42,22 @@ public/
 ## Tailwind
 
 Tailwind v4 is loaded via `@import "tailwindcss"` in `src/index.css` and the `tailwindcss()` plugin in `vite.config.ts`. Use utility classes directly in JSX — no `tailwind.config.js` is required.
+
+## shadcn/ui
+
+shadcn is wired up via `components.json`, with the `@/*` alias pointing to `src/*` (configured in `tsconfig.json`, `tsconfig.app.json`, and `vite.config.ts`).
+
+Add a component:
+
+```bash
+npx shadcn@latest add button
+```
+
+Then import from the alias:
+
+```tsx
+import { Button } from '@/components/ui/button';
+```
 
 ## Formatting
 
